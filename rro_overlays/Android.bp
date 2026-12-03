@@ -1,0 +1,8 @@
+//
+// Runtime resource overlays of the msm8974 devices (EF56 ~ EF65), only
+// exported to them (PRODUCT_SOONG_NAMESPACES): other trees ship their own
+// WifiOverlay.
+//
+
+soong_namespace {
+}

@@ -58,6 +58,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)/ril
 
+# Shims (libshims/libaudioclient_shim)
+SOONG_CONFIG_NAMESPACES += pantechMsm8974Vars
+SOONG_CONFIG_pantechMsm8974Vars := shims
+SOONG_CONFIG_pantechMsm8974Vars_shims := true
+
 # IMS (VoLTE of the Korean carriers through phh IMS, from the vendor tree)
 PRODUCT_PACKAGES += \
     ims_reattach \
@@ -364,6 +369,9 @@ PRODUCT_PACKAGES += \
     wificond \
     WifiOverlay \
     TetheringConfigOverlay
+
+PRODUCT_SOONG_NAMESPACES += \
+    $(LOCAL_PATH)/rro_overlays
 
 # Call the proprietary setup
 $(call inherit-product-if-exists, vendor/pantech/msm8974-common/msm8974-common-vendor.mk)

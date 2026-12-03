@@ -1,10 +1,34 @@
-cc_library_shared {
+//
+// libaudioclient has no vendor variant on the targets with BOARD_VNDK_VERSION
+// (msm8937 and the like), so only add the dependency, and build the shim, on
+// the msm8974 devices (EF56 ~ EF65) that inherit msm8974.mk.
+//
+
+soong_config_module_type {
+    name: "msm8974_cc_library_shared",
+    module_type: "cc_library_shared",
+    config_namespace: "pantechMsm8974Vars",
+    bool_variables: ["shims"],
+    properties: [
+        "enabled",
+        "shared_libs",
+    ],
+}
+
+msm8974_cc_library_shared {
 
     srcs: ["libaudioclient_shim.cpp"],
 
-    shared_libs: [
-        "libaudioclient",
-    ],
+    enabled: false,
+
+    soong_config_variables: {
+        shims: {
+            enabled: true,
+            shared_libs: [
+                "libaudioclient",
+            ],
+        },
+    },
 
     proprietary: true,
 
